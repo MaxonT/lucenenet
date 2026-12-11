@@ -1,0 +1,18 @@
+name: Lucene.Net pending delete tests
+on:
+  push:
+    branches: ["tmp/ci-lucenenet-pending-delete"]
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test src/Lucene.Net.Tests._I-J/Lucene.Net.Tests._I-J.csproj --configuration Release --framework net10.0 -p:TestFrameworks=net10.0 --verbosity minimal
